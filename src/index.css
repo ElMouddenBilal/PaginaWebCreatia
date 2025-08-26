@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Holographic planet extras --- */
+@keyframes spin-planet {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(360deg); }
+}
+@keyframes spin-planet-slow {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(-360deg); }
+}
+
+/* Animaciones para capas del planeta (líneas / bruma) */
+.animate-spin-planet {
+  animation: spin-planet 28s linear infinite;
+}
+.animate-spin-planet-slow {
+  animation: spin-planet-slow 60s linear infinite;
+}
+
+/* Utilidades opcionales para brillos/halo */
+.planet-glow {
+  box-shadow: 0 0 50px rgba(99, 102, 241, 0.25);
+}
+.ring-blur {
+  backdrop-filter: blur(1px);
+}
+
+/* Respeta usuarios con reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-planet,
+  .animate-spin-planet-slow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
