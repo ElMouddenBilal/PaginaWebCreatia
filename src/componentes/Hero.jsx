@@ -63,14 +63,14 @@ const Hero = () => {
                         rounded-full blur-xl motion-safe:animate-pulse" />
         
         {/* Shape 2 */}
-        <div className="absolute bottom-[15%] sm:top-[75%] md:top-[78%] right-[3%] sm:right-[8%] md:right-[12%] lg:right-[16%] 
+        <div className="absolute bottom-[15%] sm:top:[75%] md:top-[78%] right-[3%] sm:right-[8%] md:right-[12%] lg:right-[16%] 
                         w-12 sm:w-14 md:w-16 lg:w-20 xl:w-24 
                         h-12 sm:h-14 md:h-16 lg:h-20 xl:h-24 
                         bg-gradient-to-r from-cyan-500/8 to-indigo-500/8 
                         rounded-full blur-xl motion-safe:animate-pulse motion-safe:delay-1000" />
         
         {/* Shape 3 */}
-        <div className="absolute top-[45%] sm:top-1/2 right-[15%] sm:right-[18%] md:right-[22%] lg:right-[25%] 
+        <div className="absolute top-[45%] sm:top-1/2 right:[15%] sm:right-[18%] md:right-[22%] lg:right-[25%] 
                         w-10 sm:w-12 md:w-14 lg:w-16 xl:w-18 
                         h-10 sm:h-12 md:h-14 lg:h-16 xl:h-18 
                         bg-gradient-to-r from-purple-500/8 to-pink-500/8 
@@ -166,27 +166,31 @@ const Hero = () => {
               aria-label="Animación 3D decorativa"
               role="img"
             >
-              {/* Loading skeleton mejorado */}
-              {!splineLoaded && (
+              {/* Loading skeleton sólo en tablet/desktop */}
+              {!isMobile && !splineLoaded && (
                 <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/5 to-white/0 
                                 border border-white/10 backdrop-blur-sm animate-pulse flex items-center justify-center">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-indigo-500/30 border-t-indigo-500 
                                   rounded-full animate-spin"></div>
                 </div>
               )}
-              
-              {/* Spline con configuración responsiva */}
-              <div className={`w-full h-full transition-opacity duration-500 ${splineLoaded ? 'opacity-100' : 'opacity-0'}`}>
-                <Spline
-                  scene="https://prod.spline.design/6dwg4PHIjvDraY6G/scene.splinecode"
-                  onLoad={() => setSplineLoaded(true)}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'block'
-                  }}
-                />
-              </div>
+
+              {/* Spline solo en tablet/desktop */}
+              {!isMobile && (
+                <div className={`w-full h-full transition-opacity duration-500 ${splineLoaded ? 'opacity-100' : 'opacity-0'}`}>
+                  <Spline
+                    scene="https://prod.spline.design/6dwg4PHIjvDraY6G/scene.splinecode"
+                    onLoad={() => setSplineLoaded(true)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      display: 'block'
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* En móvil no mostramos nada */}
             </div>
           </div>
         </div>
