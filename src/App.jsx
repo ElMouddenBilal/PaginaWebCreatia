@@ -7,6 +7,8 @@ import Proyectos from "./componentes/Proyectos.jsx";
 import Footer from "./componentes/Footer.jsx";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+// ✅ Importa los componentes React (no archivos HTML)
 import AvisoLegal from "./paginas/AvisoLegal.jsx";
 import PoliticaPrivacidad from "./paginas/PoliticaPrivacidad.jsx";
 import PoliticaCookies from "./paginas/PoliticaCookies.jsx";
