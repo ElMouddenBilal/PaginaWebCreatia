@@ -19,14 +19,14 @@ const CARDS = [
     tag: "Educación",
     desc: "Landing moderna para aprender árabe con un método auténtico.",
     image: HeroLandingArabe,
-    url: "https://landing-curso-arabe-g0acf2b5q-bilals-projects-d38e64a8.vercel.app/",
+    url: "https://landing-curso-arabe.vercel.app/",
   },
   {
     title: "LegalCommunity",
     tag: "Legal",
     desc: "Landing profesional para una comunidad privada de abogados.",
     image: HeroLandingAbogado,
-    url: "https://landing-page-abogado-a30llyoul-bilals-projects-d38e64a8.vercel.app/",
+    url: "https://landing-page-abogado.vercel.app/",
   },
 ];
 
